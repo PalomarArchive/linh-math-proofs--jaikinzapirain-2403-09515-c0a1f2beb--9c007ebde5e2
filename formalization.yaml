@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Free Groups Are Subgroup Rigid over Every Field"
+  description: "Jaikin-Zapirain proved that a free group F is D_F_2[F]-subgroup rigid and L²-subgroup rigid, and conjectured that it is D_F_p[F]-subgroup rigid for every odd prime p. We prove this for every field K and every subgroup H ≤ F: the D_K[F]-torsion of I_K[F]/ᶠI_K[H] equals ᶠI_K[H̃]/ᶠI_K[H] for a unique subgroup H̃ containing H. For finitely generated H, the subgroup H̃ is the largest subgroup containing H of minimal rank; in particular it does not depend on K, which settles both parts of Jaikin-Zapirain's companion conjecture on mod-p L²-Betti numbers. The key new step recognizes subgroup ideals as left ideals that are also coideals, using coefficient slices in a Malcev–Neumann series ring. The main theorem for finitely generated H is checked in Lean."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.GR", "math.RA"]
+  msc2020: ["20E05", "16S34", "16K40", "16T05"]
+
+sources:
+  - title: "Free Groups Are Subgroup Rigid over Every Field"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Free groups are L²-subgroup rigid"
+    authors:
+      - "Andrei Jaikin-Zapirain"
+    id: "arxiv:2403.09515"
+    type: "paper"
+    location: "https://arxiv.org/abs/2403.09515"
+    relationship: "background"
+    note: "Proves Section 4, Conjecture 1 (for a free group F and an odd prime p, F is D_{F_p[F]}-subgroup rigid), over every field, and both parts of Section 4, Conjecture 2 (equality of mod-p and rational β₀, and D_{F_p[F]}-torsion-freeness of I/ᶠI_{F_p[H̃]} for the L²-closure H̃). Also extends Theorem 3.12 (β₁ = rk H − π̄(H ≤ F), proved there in characteristics 0 and 2) to all characteristics."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "main_target proves Conjecture1: for every type α (free group FreeGroup α of arbitrary rank), every prime p with p odd, and every ring homomorphism φ : (ZMod p)[FreeGroup α] → D into a division ring D that is a universal division ring of fractions (φ injective, its image generates D as a division ring, and Property (P1): dim_D(D ⊗ N) ≤ dim_E(E ⊗ N) for every division ring E over the group algebra and every finitely presented left module N), and every finitely generated subgroup H, there is a subgroup H̃ ⊇ H with tor_D(I/ᶠI_{K[H]}) = ᶠI_{K[H̃]}/ᶠI_{K[H]}. It is obtained from freeGroup_isSubgroupRigid, which proves the same statement for an arbitrary field K. Only the standard axioms propext, Quot.sound and Classical.choice are used."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The proof is conceptual; no computation is load-bearing. An archived exact-arithmetic script (verify_alt.py) spot-checks the twisted pairing identities, the coideal/Dedekind step on small finite groups, and sample Fox-Jacobian ranks over small prime fields; it is a sanity check, not a certificate. Lean independently checks the main theorem for finitely generated subgroups with standard axioms only."
+
+fidelity:
+  divergences: "The Lean statement quantifies over finitely generated H (exactly the source paper's definition) and asserts existence of H̃; uniqueness, which follows from Lemma 2.1 of the source paper, is not part of the formal statement. The Lean hypothesis on D is injectivity plus division-ring generation plus (P1), whereas the note's Theorem 1 assumes (P1) only. The Lean proof reaches D by embedding it into the Malcev–Neumann ring K((F, ≺)) and applying the coalgebra criterion with E = D; the note instead applies the criterion with E = K((F, ≺)) and transfers the result to D through (P1). The note's extension to arbitrary subgroups H and its Corollary 2 (minimal-rank description of H̃, independence from K, Betti-number formulas) are not formalized."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "JaikinZapirain2403"
+  statements:
+    - source: "Free Groups Are Subgroup Rigid over Every Field"
+      lean: "JaikinZapirain2403.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

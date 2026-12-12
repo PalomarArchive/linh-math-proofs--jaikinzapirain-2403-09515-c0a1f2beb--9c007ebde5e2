@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Free Groups Are Subgroup Rigid over Every Field"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Jaikin-Zapirain proved that a free group F is D_F_2[F]-subgroup rigid and L²-subgroup rigid, and conjectured that it is D_F_p[F]-subgroup rigid for every odd prime p. We prove this for every field K and every subgroup H ≤ F: the D_K[F]-torsion of I_K[F]/ᶠI_K[H] equals ᶠI_K[H̃]/ᶠI_K[H] for a unique subgroup H̃ containing H. For finitely generated H, the subgroup H̃ is the largest subgroup containing H of minimal rank; in particular it does not depend on K, which settles both parts of Jaikin-Zapirain's companion conjecture on mod-p L²-Betti numbers. The key new step recognizes subgroup ideals as left ideals that are also coideals, using coefficient slices in a Malcev–Neumann series ring. The main theorem for finitely generated H is checked in Lean."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25042515"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25042515"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "free groups"
+  - "subgroup rigidity"
+  - "universal division ring of fractions"
+  - "mod-p L2-Betti numbers"
+  - "Malcev-Neumann series"
+  - "augmentation ideal"
+references:
+  - type: article
+    title: "Free groups are L²-subgroup rigid"
+    authors:
+      - given-names: "Andrei"
+        family-names: "Jaikin-Zapirain"
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2403.09515"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2403.09515"
