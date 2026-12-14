@@ -11,10 +11,10 @@ abstract: "Jaikin-Zapirain proved that a free group F is D_F_2[F]-subgroup rigid
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb"
 date-released: "2026-12-12"
-doi: "10.5281/zenodo.25042515"
+doi: "10.5281/zenodo.25033778"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25042515"
+    value: "10.5281/zenodo.25033778"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"

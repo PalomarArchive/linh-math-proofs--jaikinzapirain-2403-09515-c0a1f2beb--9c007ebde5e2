@@ -1,0 +1,49 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "BaseChangeAux", "CohnUniqueness", "FreeGroupFir", "MagnusMalcevNeumann", "MalcevUniversal", "SubgroupRigidity", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "BaseChangeAux"
+roots = ["BaseChangeAux"]
+
+[[lean_lib]]
+name = "CohnUniqueness"
+roots = ["CohnUniqueness"]
+
+[[lean_lib]]
+name = "FreeGroupFir"
+roots = ["FreeGroupFir"]
+
+[[lean_lib]]
+name = "MagnusMalcevNeumann"
+roots = ["MagnusMalcevNeumann"]
+
+[[lean_lib]]
+name = "MalcevUniversal"
+roots = ["MalcevUniversal"]
+
+[[lean_lib]]
+name = "SubgroupRigidity"
+roots = ["SubgroupRigidity"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

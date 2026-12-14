@@ -1,13 +1,14 @@
 # Free Groups Are Subgroup Rigid over Every Field
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25042515](https://doi.org/10.5281/zenodo.25042515)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25033778](https://doi.org/10.5281/zenodo.25033778)  
 **Source Problem:** [arXiv:2403.09515](https://arxiv.org/abs/2403.09515)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
 Jaikin-Zapirain proved that a free group F is D_{F_2[F]}-subgroup rigid and L²-subgroup rigid, and conjectured that it is D_{F_p[F]}-subgroup rigid for every odd prime p. We prove this for every field K and every subgroup H ≤ F: the D_{K[F]}-torsion of I_{K[F]}/ᶠI_{K[H]} equals ᶠI_{K[H̃]}/ᶠI_{K[H]} for a unique subgroup H̃ containing H. For finitely generated H, the subgroup H̃ is the largest subgroup containing H of minimal rank; in particular it does not depend on K, which settles both parts of Jaikin-Zapirain's companion conjecture on mod-p L²-Betti numbers. The key new step recognizes subgroup ideals as left ideals that are also coideals, using coefficient slices in a Malcev–Neumann series ring. The main theorem for finitely generated H is checked in Lean.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 9 Lean modules (10,138 lines total), including the 188-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
@@ -48,7 +49,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
 | Static anti-cheating scan | PASS (`files=9 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `31e7261d0c4c6048…`, `Defs.lean` `fff55522d9bb5dd8…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
@@ -57,13 +58,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Install required packages: `pip install numpy`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/jaikinzapirain-2403-09515-c0a1f2beb
 cd jaikinzapirain-2403-09515-c0a1f2beb
+lake exe cache get   # fetch prebuilt Mathlib .olean files
+lake build
 lake env lean --stdin <<< $'import Solution\n#print axioms JaikinZapirain2403.main_target'
 lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 python3 -m pip install numpy
@@ -82,6 +85,7 @@ python3 scripts/verify_alt.py
 | [`BaseChangeAux.lean`](BaseChangeAux.lean), [`CohnUniqueness.lean`](CohnUniqueness.lean), [`FreeGroupFir.lean`](FreeGroupFir.lean), [`MagnusMalcevNeumann.lean`](MagnusMalcevNeumann.lean), [`MalcevUniversal.lean`](MalcevUniversal.lean), [`SubgroupRigidity.lean`](SubgroupRigidity.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
 | [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
@@ -89,8 +93,8 @@ python3 scripts/verify_alt.py
 ## Trust base
 
 You trust:
-- the Lean `4` kernel;
-- Mathlib and its pinned dependencies in `lake-manifest.json`;
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
 - [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
 
 All proof modules are compiled from source and checked by Lean's kernel.
@@ -112,7 +116,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Free Groups Are Subgroup Rigid over Every Field},
   year         = {2026},
-  doi          = {10.5281/zenodo.25042515},
-  url          = {https://doi.org/10.5281/zenodo.25042515}
+  doi          = {10.5281/zenodo.25033778},
+  url          = {https://doi.org/10.5281/zenodo.25033778}
 }
 ```
